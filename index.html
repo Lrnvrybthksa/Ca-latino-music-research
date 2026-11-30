@@ -178,6 +178,16 @@ nav.bar{top:52px}
 .clist button:hover{outline:2px solid var(--rosa)}
 .vd{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:6px}
 .vd summary{cursor:pointer;font-size:14px}
+.rng{position:absolute;top:5px;bottom:5px;border-radius:4px;background:var(--s1);min-width:8px}
+.dv{display:grid;grid-template-columns:minmax(0,7em) 1fr 1fr;gap:0;align-items:center;font-size:14px;margin-top:8px}
+.dv .neg,.dv .pos{height:22px;position:relative;background:var(--track)}.dv .neg{border-radius:4px 0 0 4px}.dv .pos{border-radius:0 4px 4px 0;border-left:2px solid var(--muted)}
+.dv .neg i{position:absolute;right:0;top:0;bottom:0;background:var(--s2);border-radius:4px 0 0 4px}.dv .pos i{position:absolute;left:0;top:0;bottom:0;background:var(--s3);border-radius:0 4px 4px 0}
+.dv b{position:absolute;top:50%;transform:translateY(-50%);font-size:12.5px;white-space:nowrap;padding:0 6px}
+.be{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5em,1fr));gap:10px 16px;margin:12px 0}
+.be label{display:flex;flex-direction:column;font-size:13px;color:var(--muted);gap:4px}
+.be input{font:inherit;font-size:15px;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg,inherit)}
+.beout{display:grid;grid-template-columns:repeat(auto-fill,minmax(10em,1fr));gap:10px;margin:10px 0}
+.beout div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}.beout b{display:block;font-size:20px}.beout span{font-size:12.5px;color:var(--muted)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -2187,6 +2197,23 @@ region('roma',{name:'Romántico & grupera',sections:[
  ul(['<b>Ballrooms and halls</b> book romántico nights more than the corridos-heavy clubs do. The California Ballroom (Modesto) booked La Sonora Santanera with Los Terrícolas and Los Freddy\'s; Malecon (Stockton) booked La Internacional Sonora Dinamita.','<b>Casinos</b> (Pechanga, Pala, Eagle Mountain, Viejas, Hard Rock Live) lean romántico and nostalgic. They pay well but rarely book unknowns, so local acts usually reach them as openers.','<b>Fair Sunday series</b> (Del Mar\'s "Domingueando en la Feria", the Big Fresno Fair) mix banda romántica with norteño.','Los Temerarios and Los Bukis have their own tabs. Both shaped this audience, and tribute and successor acts still draw well.']),'Fit']]});
 
 
+
+// ---- data for promoter charts (computed from this site's venue listings) ----
+const PR=GRS.map(e=>{const m=[...e[5].matchAll(/\$(\d+(?:\.\d+)?)/g)].map(x=>+x[1]);return m.length?{n:e[0],c:e[1],t:e[6],lo:Math.min(...m),hi:Math.max(...m)}:null}).filter(Boolean).sort((a,b)=>a.lo-b.lo||a.hi-b.hi);
+const PRMAX=Math.ceil(Math.max(...PR.map(p=>p.hi))/10)*10;
+const median=a=>{a=[...a].sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+const rangeHTML=()=>'<div class="rows">'+PR.map(p=>{const l=p.lo/PRMAX*100,w=Math.max((p.hi-p.lo)/PRMAX*100,1.5),m$=v=>'$'+(v%1?v.toFixed(2):v),lab=p.lo===p.hi?m$(p.lo):m$(p.lo)+'–'+m$(p.hi);
+ return `<div class="row" title="${esc(p.n)} (${esc(p.c)}): ${lab}"><div class="lab">${esc(p.n)}<br><span style="color:var(--muted);font-size:12px">${esc(GT[p.t]?GT[p.t][0]:'')} · ${esc(p.c)}</span></div><div class="trk"><div class="rng" style="left:${l}%;width:${w}%"></div><span class="val" style="${l+w>62?`right:${100-l}%`:`left:${l+w}%`}">${lab}</span></div></div>`}).join('')+
+ `<div class="row"><div></div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span>$0</span><span>$${PRMAX/2}</span><span>$${PRMAX}</span></div></div></div>`;
+const tierMed=Object.keys(GT).map(t=>{const a=PR.filter(p=>p.t===t);return a.length?[GT[t][0]+' ('+a.length+')',median(a.map(p=>p.lo)),'var(--s1)','$'+Math.round(median(a.map(p=>p.lo)))]:null}).filter(Boolean).sort((a,b)=>a[1]-b[1]);
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const monCnt=(()=>{const c=Array(12).fill(0),mi={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Sept:8,Oct:9,Nov:10,Dec:11};
+ GRS.concat(VEN).forEach(e=>[...String(e[5]).matchAll(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec)[a-z]*\.? (\d{1,2})\b/g)].forEach(m=>c[mi[m[1]]]++));return c})();
+const MONTOT=monCnt.reduce((a,b)=>a+b,0),PEAK=monCnt.slice(6,10).reduce((a,b)=>a+b,0);
+const mixData=Object.keys(GT).map(t=>[GT[t][0],GRS.filter(e=>e[6]===t).length,'var(--s1)']).sort((a,b)=>b[1]-a[1]);
+const CAPS_S=[['The Sofia, Sacramento',380],['Gallo Center Foster Theater, Modesto',440],['Gallo Center Rogers Theater, Modesto',1248],['William Saroyan Theatre, Fresno',2353],['Rainbow Ballroom, Fresno',2500],["Yaamava' Theater, Highland",3700]];
+const CAPS_B=VEN.filter(e=>e[4]>=5000).map(e=>[e[0]+', '+e[1],e[4]]).sort((a,b)=>a[1]-b[1]);
+const capBars=d=>barsHTML(d.map(([n,v])=>[n,v,'var(--s1)',v.toLocaleString()]));
 // ---- Promoters & booking ----
 const lk=(t,u)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
 region('promo',{name:'Promoters & booking',sections:[
@@ -2222,6 +2249,26 @@ region('promo',{name:'Promoters & booking',sections:[
  ['<b>Hacienda Xerez</b>','Tracy','Outdoor event grounds','3371 Vernalis Rd · RanchEra festival and Palenque Xerez'],
  ])+`<h3>Every venue on this site with a listed address or phone</h3>`+
  tableHTML(['Venue','City','Type','Address / phone','Links'],GRS.filter(e=>e[8]).map(e=>['<b>'+esc(e[0])+'</b>',esc(e[1]),esc(GT[e[6]]?GT[e[6]][0]:e[4]),esc(e[8]),glinks(e,'<br>')])),'Venues'],
+['money','Ticket prices on the circuit','Every venue on this site whose listing includes a ticket price.',
+ `<p>${PR.length} venues list a price. Most club, rancho and fair shows land between about $20 and $70, and the median lowest price is <b>$${Math.round(median(PR.map(p=>p.lo)))}</b>. Hover a bar for details.</p>`+
+ '<h3>Median lowest ticket price by room type</h3>'+barsHTML(tierMed)+
+ '<details><summary><b>Price range at each venue</b> (show all '+PR.length+')</summary>'+rangeHTML()+'</details>'+
+ '<p style="font-size:13px;color:var(--muted)">Prices come from 2025–26 listings (Songkick, Ticketón, venue and fair sites) and may include fees. One price means only one was listed.</p>','Prices'],
+['season','When shows happen','Dated shows in this site\'s listings, by month.',
+ `<p>Of ${MONTOT} dated shows on the site, <b>${PEAK} (${Math.round(PEAK/MONTOT*100)}%)</b> fall between July and October: fair season, Fiestas Patrias in September and outdoor rancho weather. December and January are the quietest. For a new promoter, quiet months mean less competition for crowds, but indoor rooms are the only option.</p>`+
+ barsHTML(MON.map((m,i)=>[m,monCnt[i],'var(--s1)',String(monCnt[i])]))+
+ '<p style="font-size:13px;color:var(--muted)">Counts shows found in listings, not every show in California. Summer is over-represented because fair and festival lineups are well documented.</p>','Season'],
+['ladder','Room-size ladder','From a 380-seat theater to a 42,000-seat stadium.',
+ '<h3>Theater and ballroom scale (under 5,000)</h3>'+capBars(CAPS_S)+'<h3>Arena and stadium scale</h3>'+capBars(CAPS_B)+
+ `<p>The two charts use different scales. Rainbow Ballroom holds about 2,500, so a full night there sells more tickets than six Gallo Center Foster Theater shows. Venue mix on this site:</p>`+barsHTML(mixData),'Rooms'],
+['calc','Break-even calculator','Try the numbers for your own event.',
+ `<p>Replace these <b>example numbers</b> with real quotes from the venue, the artists and vendors. Everything updates as you type.</p>
+ <div class="be" id="be">
+ ${[['rent','Room rent ($)',2500],['head','Headliner fee ($)',6000],['open','Opening acts, total ($)',1500],['prod','Sound, lights & stage ($)',1500],['sec','Security & insurance ($)',1200],['mkt','Marketing, flyers & ads ($)',1000],['oth','Other: permits, staff, hospitality ($)',500],['price','Ticket price ($)',40],['fee','Ticketing fee you absorb (%)',0],['cap','Room capacity',600],['att','Expected tickets sold',400]].map(([k,l,v])=>`<label>${l}<input type="number" min="0" step="any" data-be="${k}" value="${v}"></label>`).join('')}
+ </div><div class="beout" id="beout"></div><div id="bechart"></div>
+ <p style="font-size:13px;color:var(--muted)">A planning sketch only. Real deals can add a bar split, a venue minimum, merch cuts, deposits and tax. Get every term in writing.</p>`,'Calculator'],
+['deals','How promoters and artists split the money','The common deal types.',
+ ul(['<b>Flat guarantee</b>: the artist gets a fixed fee no matter how many tickets sell. The promoter keeps all the upside and takes all the risk.','<b>Door deal</b>: the artist takes a percentage of ticket sales (often after costs). Common for local and up-and-coming acts.','<b>Guarantee vs. percentage</b>: the artist gets the guarantee or a percentage of net, whichever is higher. Standard for established touring acts.','<b>Ticket consignment</b>: an opener gets tickets to sell and keeps a share (or pays for unsold ones). Common way local acts get on a bill.','<b>Promoter co-promotion</b>: a new promoter partners with an established one or the venue and shares costs and profit. It\'s a safer first event than going solo.','<b>Venue rental vs. bar split</b>: some clubs waive rent in exchange for bar sales, or require a bar minimum. Ask before you budget rent.']),'Deals'],
 ['how','Getting an opening slot','A practical path from local gigs to the ballroom circuit.',
  ul(['<b>Start where the bar is low.</b> Restaurant and bar nights, quinceañeras and weddings, free city stages (Elk Grove\'s Music on Main, Selma Live, the Gallo Center\'s Brown Bag series) and fair free stages build a draw you can show promoters.',
  '<b>Build a short press kit.</b> One page with a live video (not just studio), streaming and social numbers, and, most important, how many tickets you can sell locally. Promoters book openers who bring people.',
@@ -2232,6 +2279,13 @@ region('promo',{name:'Promoters & booking',sections:[
  '<b>Match the room to your style.</b> Romántico and grupera fit ballrooms, halls and casinos; corridos and sierreño fit clubs and ranchos. See the Romántico & grupera tab.']),'Path'],
 ['src','Sources','',`<p>Pollstar (LENUSA, 2022; Bobby Dee, 2023); Fresno Bee via AOL; Billboard Latin Music Week speaker page; Daily Bruin (BelicoFest, July 2026); Los Angeles Times / De Los via AOL (baile dancers); City of Santa Ana public filing (GTE); Ticketón app listing; Tickeri help docs and LinkedIn; Gallo Center rentals and venues pages; Modesto Bee via Yahoo; Songkick venue pages (Rainbow Ballroom, Rancho Iñiguez, Hacienda Xerez); Fresno Convention Center team page. Promoter figures are company-reported. Advice in "Getting an opening slot" is general guidance drawn from these sources, not a guarantee.</p>`,'Sources']]});
 
+
+const beCalc=()=>{const g=k=>{const el=document.querySelector('[data-be="'+k+'"]');return el?Math.max(0,+el.value||0):0};const out=$('beout');if(!out)return;
+ const cost=['rent','head','open','prod','sec','mkt','oth'].reduce((a,k)=>a+g(k),0),net1=g('price')*(1-g('fee')/100),cap=g('cap')||1,att=Math.min(g('att'),cap),rev=att*net1,net=rev-cost,be=net1>0?Math.ceil(cost/net1):Infinity,$f=v=>(v<0?'−$':'$')+Math.abs(Math.round(v)).toLocaleString();
+ out.innerHTML=[['Ticket revenue',$f(rev),att+' × $'+net1.toFixed(2)],['Total costs',$f(cost),'All fixed costs'],['Profit / loss',$f(net),net>=0?'Profit':'Loss'],['Break-even',isFinite(be)?be.toLocaleString()+' tickets':'—',isFinite(be)?Math.round(be/cap*100)+'% of capacity':'Set a ticket price']].map(([a,b,c])=>`<div><span>${a}</span><b>${b}</b><span>${c}</span></div>`).join('');
+ const steps=[.25,.5,.75,1].map(f=>Math.round(cap*f)),vals=steps.map(n=>n*net1-cost),mx=Math.max(...vals.map(Math.abs),1);
+ $('bechart').innerHTML='<h3>Profit or loss at different turnouts</h3>'+steps.map((n,i)=>{const v=vals[i],w=Math.abs(v)/mx*100;return `<div class="dv" title="${n} tickets: ${$f(v)}"><div>${n.toLocaleString()} tickets<br><span style="font-size:12px;color:var(--muted)">${[25,50,75,100][i]}% full</span></div><div class="neg">${v<0?`<i style="width:${w}%"></i><b style="${w>45?`left:${100-w}%;color:#fff`:`right:${w}%`}">${$f(v)}</b>`:''}</div><div class="pos">${v>=0?`<i style="width:${w}%"></i><b style="${w>45?`right:${100-w}%;color:#fff`:`left:${w}%`}">${$f(v)}</b>`:''}</div></div>`}).join('')+'<p style="font-size:12.5px;color:var(--muted)">Left of the line is a loss and right is a profit, each labeled with its amount.</p>'};
+document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#be'))beCalc()});setTimeout(beCalc,0);
 const panels={report:$('p-report'),map:$('p-map'),growth:$('p-growth'),valley:$('p-valley'),bay:$('p-bay'),la:$('p-la'),sac:$('p-sac'),cvd:$('p-cvd'),biz:$('p-biz'),tem:$('p-tem'),tiers:$('p-tiers'),roma:$('p-roma'),promo:$('p-promo'),buk:$('p-buk'),sd:$('p-sd'),ie:$('p-ie'),cc:$('p-cc'),dir:$('p-dir'),prod:$('p-prod'),stream:$('p-stream'),earn:$('p-earn'),cris:$('p-cris'),women:$('p-women'),mpipe:$('p-mpipe'),hist:$('p-hist'),cal:$('p-cal'),adir:$('p-adir'),grow:$('p-grow'),grass:$('p-grass'),rmx:$('p-rmx')};
 function show(k){for(const p in panels){panels[p].hidden=p!==k;$('t-'+p).setAttribute('aria-selected',p===k)}$('curTab').textContent=$('t-'+k).textContent}
 const openMenu=v=>{$('menu').hidden=!v;$('menuBack').hidden=!v;$('menuBtn').setAttribute('aria-expanded',v);if(v){const a=$('menu').querySelector('[aria-selected=true]');(a||$('menuClose')).focus()}else $('menuBtn').focus()};
