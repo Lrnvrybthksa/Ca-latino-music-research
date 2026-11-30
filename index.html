@@ -2390,7 +2390,9 @@ const trRender=()=>{const box=$('trout');if(!box)return;if(!TR.length){box.inner
 document.addEventListener('click',e=>{
  if(e.target.id==='tradd'){const g=k=>document.querySelector('[data-tr="'+k+'"]').value;const t={name:g('name')||'Untitled',date:g('date'),style:g('style'),sold:+g('sold')||0,cap:+g('cap')||0,price:+g('price')||0,cost:+g('cost')||0};TR.push(t);trSave();trRender()}
  const d=e.target.dataset&&e.target.dataset.trdel;if(d!=null){TR.splice(+d,1);trSave();trRender()}
- if(e.target.id==='trcsv'){const csv='Event,Date,Style,Tickets sold,Capacity,Ticket price,Total costs\n'+TR.map(t=>[t.name,t.date,t.style,t.sold,t.cap,t.price,t.cost].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='event-results.csv';a.click()}});
+ if(e.target.id==='trcsv'){const csv='Event,Date,Style,Tickets sold,Capacity,Ticket price,Total costs\n'+TR.map(t=>[t.name,t.date,t.style,t.sold,t.cap,t.price,t.cost].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');(async()=>{let dl=null;try{if(window.claude&&window.claude.use)dl=await window.claude.use('downloads')}catch(x){}
+ if(dl){try{await dl.save({filename:'event-results.csv',data:csv})}catch(x){}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='event-results.csv';a.click()})()}});
 region('ideas',{name:'Event ideas & experiments',sections:[
 ['sum','Event ideas & experiments','Start small, repeat what works, and test new styles cheaply.',
  `<p>The plan here is consistency over size. Run a small night (100–250 people) on the same night every month, get good at it, and grow from there. Use one recurring night for steady income and occasional one-offs to test other styles: romántico, nostalgia, indie, folk, pop, dance. The tools below let you price an idea, then track how each event actually did.</p>`+
