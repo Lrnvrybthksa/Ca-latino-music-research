@@ -195,6 +195,29 @@ nav.bar{top:52px}
 .xbtn{font:inherit;font-size:12px;border:1px solid var(--line);background:none;color:var(--muted);border-radius:6px;padding:3px 8px;cursor:pointer}
 .stk{display:flex;height:22px;border-radius:4px;overflow:hidden;gap:2px;background:var(--bg,transparent)}.stk i{display:block;height:100%;position:relative}.stk i b{position:absolute;left:6px;top:50%;transform:translateY(-50%);font-size:12px;color:#fff;white-space:nowrap}
 .lgd{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:6px 0 10px}.lgd span::before{content:'';display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+
+.mapbox{padding:8px 8px 6px}
+.mtop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px}
+.mtop select,.msearch input{font:600 15px Inter,sans-serif;min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0 10px;max-width:100%}
+.mtop select#lsel{flex:1 1 13em}.mtop select#zsel{flex:1 1 9em}
+.msearch{position:relative;flex:1 1 100%}.msearch input{width:100%;box-sizing:border-box;font-weight:500}
+.msres{position:absolute;left:0;right:0;top:46px;z-index:6;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.18);max-height:320px;overflow:auto}
+.msres button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 12px;font:14px Inter,sans-serif;color:var(--ink);cursor:pointer;min-height:44px}
+.msres button:hover,.msres button:focus{background:var(--track)}.msres small{color:var(--muted);display:block;font-size:12px}
+.vfil{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 6px;font-size:13px}
+.vfil .mbtn{min-height:34px;font-size:13px;padding:0 10px}.vfil select{font:600 13px Inter,sans-serif;min-height:34px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:0 8px}
+.vfil .vt{display:inline-flex;align-items:center;gap:5px}.vfil .vt i{width:10px;height:10px;border-radius:50%;display:inline-block;border:1px solid var(--card)}.vfil .vt[aria-pressed=false]{opacity:.55;text-decoration:line-through}.vfil .vt[aria-pressed=true]{background:var(--card);color:var(--ink);border-color:var(--ink)}
+.vfil .vcount{color:var(--muted);flex-basis:100%}
+.mapwrap{position:relative}
+.msheet{position:absolute;left:6px;right:6px;bottom:6px;max-height:60%;overflow:auto;z-index:4;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;box-shadow:0 -4px 22px rgba(0,0,0,.22);min-height:0}
+.msheet[hidden]{display:none}
+.mclose{position:sticky;float:right;top:0;margin:-6px -6px 4px 8px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--track);color:var(--ink);font:700 20px/1 Inter,sans-serif;cursor:pointer}
+#camap .clu{cursor:pointer}#camap .cnt{fill:var(--card);stroke:none;font-weight:700;pointer-events:none}
+.mapbox.fs{position:fixed;inset:0;z-index:60;border-radius:0;margin:0;display:flex;flex-direction:column;padding:8px}
+.mapbox.fs .mapwrap{flex:1;min-height:0}.mapbox.fs #camap{height:100%;max-height:none}
+.mapbox.fs .zhint{display:none}
+.zbtns{top:8px;right:8px}
+.maplisth{font:800 16px Archivo,sans-serif;margin:16px 0 4px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1693,6 +1716,78 @@ const SM=[['Turlock',37.494,-120.847,'Stanislaus','The county fairgrounds host b
 ['Coachella Valley',33.7,-116.21,'Riverside','The scene is the casinos: Fantasy Springs and Spotlight 29 each had 5+ regional Mexican dates in 2026, Morongo 4+. Home of DannyLux; Acrisure Arena nearby. Coachella\'s Fiestas Patrias and a Desert Hot Springs baile were canceled in 2025.','m']];
 const kmd=(a,b,c,d)=>Math.hypot((b-d)*111*Math.cos(a*Math.PI/180),(a-c)*111);
 const near=(arr,la,lo,li,oi,r)=>arr.map((e,i)=>[e,i]).filter(([e])=>kmd(la,lo,e[li],e[oi])<=r);
+
+const nrm=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+LAB.push(
+['Music VIP Entertainment','Tijuana, B.C.',32.51,-117.03,'Grupo Firme\'s label; global publishing with UMPG (extended Oct 2025)'],
+['S1ENTO Records','Los Angeles',34.07,-118.31,'HYBE Latin America\'s regional Mexican label (launched Sept 2025)'],
+['AfinArte Music','Los Angeles',34.03,-118.21,'Indie regional Mexican label (El Fantasma, Voz de Mando); distributed by Believe'],
+['Sonido Clash','East San Jose',37.35,-121.83,'DJ collective and festival promoter: cumbia, punk, alternativo, oldies'],
+['Discos Resaca','Oakland',37.80,-122.25,'Cumbia collective and release platform (Las Mariposas del Alma)'],
+['Econo Jam Records','Oakland',37.815,-122.275,'Independent label (Ritmos Tropicosmos)'],
+['Discos Mas','San Francisco (Mission)',37.76,-122.42,'DJ Roger Mas\'s cumbia label; El Superritmo night'],
+['Radio Bilingüe','Fresno',36.75,-119.77,'Spanish-language public radio network; runs the San Joaquín Valley corrido contest with ACTA'],
+['La Familia Records','Oildale / Bakersfield',35.42,-119.02,'Self-described label, studio and artist development (Latino focus unconfirmed)'],
+['Banda El Patrón','Oxnard',34.205,-119.185,'14-member banda that also promotes shows'],
+['Lazer Media','Oxnard',34.19,-119.17,'Spanish radio group: KXLM Radio Lazer, KOXR La Mexicana'],
+['Fog Town Recordz','Central Coast (location unconfirmed)',34.97,-120.57,'Imprint releasing Loz Rayoz de Guadalupe singles']);
+// [name, city, lat, lon, kind d/w/r/c/n, note, rate, url]
+const REHM=[
+['Prospect Theater Project – Artist Lab','Modesto',37.640,-120.996,'w','Rental room that invites bands and vocalists','$40/hr (2-hr min)','https://prospecttheaterproject.org/artist-lab-rental-2/'],
+['Juline School of Dance','Modesto',37.664,-120.994,'w','Dance studios; bands are an "excellent fit"','$80/hr','https://www.julineschoolofdance.com/studio-rental'],
+['Modesto Sound (nonprofit)','Modesto',37.628,-120.983,'r','Recording, live sound and youth classes; rehearsal not advertised','Recording $30–$45/hr','https://modestosound.org/recording-studio/'],
+['In The Box / Moon and Six Spence','Modesto',37.642,-121.001,'w','Venue listed for rehearsal and recording; call to confirm','Not published','https://www.simpletix.com/e/modesto-sound-live-tickets-287963'],
+['Industry Sound Studio','Modesto',37.692,-121.048,'r','Recording studio','From $25/hr','https://www.bandmix.com/industrysoundstudio/'],
+['Carnegie Arts Center','Turlock',37.494,-120.847,'w','Event-oriented hourly rentals','By request','https://carnegieartsturlock.org/rent/pricing/'],
+['Merced Multicultural Arts Center','Merced',37.302,-120.483,'w','Dance studio and classrooms; good for folklórico','$25–$30/hr','https://www.artsmerced.org/rental'],
+['The Press Recording Studio','Stockton',37.954,-121.288,'r','Rents rehearsal time with backline and engineer','Not published','https://www.yelp.com/biz/the-press-recording-studio-stockton-2'],
+['CandyApple Rehearsal Studios','Fresno',36.785,-119.722,'d','Dedicated rehearsal rooms, monthly or hourly, PA included','Not published','https://soundbetter.com/profiles/30182-candyapple-rehearsal-studios'],
+['Studio 9 Rehearsal','Fresno',36.748,-119.797,'d','Monthly rooms, A/C, 24/7 access','Not published','https://www.yellowpages.com/fresno-ca/studio-9-rehearsal'],
+['The Cave (closed)','Fresno',36.78,-119.79,'c','Former monthly lockouts; now closed','—','https://www.facebook.com/thecavefresno'],
+['Aum Studio Productions','Bakersfield',35.376,-119.018,'r','Recording studio; no dedicated rehearsal studio found in Bakersfield','Not published','https://www.yelp.com/search?cflt=recording_studios&find_loc=Bakersfield%2C+CA'],
+['La Familia Records','Oildale / Bakersfield',35.42,-119.02,'r','Label studio (focus unconfirmed)','Not published','https://www.facebook.com/LaFamiliaRecordsLabel/'],
+['Lockout Music Studios','Carmichael',38.632,-121.33,'d','Lockout rooms, 24/7 key-coded access','$60 for 3 hrs (chain)','https://www.lockoutmusicstudios.com/sacramento/'],
+['Let\'s Go Rehearsal & Recording','Sacramento',38.598,-121.452,'d','Backlined rooms','$20–$40/hr','https://www.letsgosac.com/rehearsal-studio'],
+['Red Eye Recording Studios','East San Jose',37.368,-121.845,'r','Full bands and rap','From $80/hr','https://redeyerecordingstudios.com/'],
+['Workhouse Studio','San Jose',37.335,-121.9,'r','Recording plus a rehearsal room','$60/hr; rehearsal $25/hr','https://workhousestudio.com/rates'],
+['Vintage Bay Media','San Jose',37.336,-121.888,'r','Pro Tools studio','$85/hr','https://vintagebaymedia.com/index.html'],
+['K-DUBB Productions','Hayward',37.67,-122.08,'r','Project studio','$50/hr','https://www.trackdout.com/search/'],
+['Def Star Studios','Oakland',37.80,-122.27,'r','Project studio','$40/hr','https://www.trackdout.com/search/'],
+['Constellation Musical Instruments','Santa Ana',33.709,-117.92,'d','Rehearsal rooms for norteño, sierreño and banda groups','Not published','https://www.constellationmusical.com/our-services'],
+['Rancho Humilde HQ','Downey',33.94,-118.13,'r','Label in-house production (corridos tumbados)','—','https://www.yahoo.com/entertainment/music/articles/rancho-humilde-goes-hollywood-indie-161145206.html'],
+['Perfect Your Craft Studios','North Hollywood',34.17,-118.38,'r','Commercial studio','$60–$70/hr','https://www.trackdout.com/search/'],
+['Danny Peña (producer)','Chula Vista',32.64,-117.08,'r','Regional Mexican / corridos producer, remote sessions','Not published','https://soundbetter.com/s/chula-vista-ca-usa'],
+['Ceres','Ceres',37.595,-120.957,'n','No rehearsal studio found','—',''],['Atwater','Atwater',37.348,-120.609,'n','No rehearsal studio found','—',''],['Los Banos','Los Banos',37.058,-120.85,'n','No rehearsal studio found','—',''],['Tracy','Tracy',37.74,-121.43,'n','No rehearsal studio found','—',''],['Lodi','Lodi',38.13,-121.27,'n','No rehearsal studio found','—',''],['Manteca','Manteca',37.80,-121.22,'n','No rehearsal studio found','—',''],['Clovis','Clovis',36.825,-119.70,'n','No rehearsal studio found','—',''],['Visalia','Visalia',36.33,-119.29,'n','No rehearsal studio found','—',''],['Hanford','Hanford',36.33,-119.645,'n','No rehearsal studio found','—','']];
+const RK={d:['Dedicated rehearsal studio','var(--s1)'],w:['Room you can rent for rehearsal','var(--s3)'],r:['Recording studio','var(--s4)'],c:['Closed','var(--down)'],n:['No rehearsal studio found','var(--muted)']};
+// [market, lat, lon, Nielsen rank, Hispanic 12+, share, companies, studios, venues, assessment]
+const AUD=[
+['Los Angeles',34.05,-118.24,'#2',4996000,44,'Very high: Rancho Humilde, DEL, AfinArte, Lumbre, S1ENTO, Universal Music Latin','High','High','The industry capital'],
+['Riverside–San Bernardino',34.06,-117.35,'#28',1315700,58,'Low (Street Mob aside)','Low','Medium','Biggest gap in the state'],
+['SF–Oakland',37.80,-122.30,'#6',1619100,24,'Cumbia and alternative collectives; no regional Mexican label','Medium (general studios)','Medium','Rich scene, few companies for corridos'],
+['San Diego',32.72,-117.16,'#19',982500,34,'Low on the U.S. side; Tijuana is strong (Music VIP)','Low–medium','High','Cross-border opportunity'],
+['Sacramento',38.58,-121.49,'#30',480300,22,'None found','None found','High (touring)','Touring market only'],
+['Fresno',36.74,-119.79,'#67',463600,54,'Radio Bilingüe (public radio)','None found','Medium–high','Big audience, no labels'],
+['San Jose',37.34,-121.89,'#39',408700,24,'Sonido Clash collective','Medium ($60–$85/hr)','Medium','East San Jose cultural hub'],
+['Bakersfield',35.37,-119.02,'#83',409900,60,'La Familia Records (focus unconfirmed)','One label studio','Medium','High share, thin infrastructure'],
+['Visalia-Tulare-Hanford',36.33,-119.29,'#109 (Fall 2023)',322100,63,'None','None','Low','Highest share, least measured'],
+['Monterey-Salinas-Santa Cruz',36.68,-121.66,'#98',300900,50,'None found','None','Low','Unserved'],
+['Stockton',37.96,-121.29,'#82',288000,42,'None found','None','Low–medium','Produces artists'],
+['Oxnard-Ventura',34.20,-119.18,'#124',245300,56,'Banda El Patrón; Lazer Media radio','None found','Medium (clubs)','Radio-led'],
+['Modesto',37.64,-121.00,'#119',237600,51,'None found','None','Low','Produces artists (Eslabón Armado nearby)'],
+['Victor Valley',34.54,-117.29,'—',212800,44,'None','None','Low','Unserved'],
+['Palm Springs / Coachella Valley',33.83,-116.55,'#135',196400,53,'None found','None found','Coachella; Indio\'s Sonidos series','Festival-driven'],
+['Santa Maria-Lompoc',34.95,-120.44,'#197',120400,60,'Fog Town Recordz','None found','Low','Norteño hotbed'],
+['Chico / Redding',40.2,-122.1,'#203 / #216',56800,17,'None','None','Low','Smallest markets']];
+const VF={t:new Set(['h','c','r','f','b','k']),p:0,ro:false,open:false};let GPR=null,RSET=null;
+const gpr=i=>{if(!GPR)GPR=GRS.map(e=>{const m=[...String(e[5]).matchAll(/\$(\d+(?:\.\d+)?)/g)].map(x=>+x[1]);return m.length?Math.min(...m):null});return GPR[i]};
+const roSet=()=>{if(!RSET){RSET=new Set();try{const R=ACTS.filter(a=>a[3]);GRS.forEach((e,i)=>{const d=' '+nrm(e[5])+' ';if(R.some(a=>d.includes(a[4])))RSET.add(i)})}catch(x){}}return RSET};
+const vok=(e,i)=>VF.t.has(e[6])&&(!VF.p||(gpr(i)!=null&&gpr(i)<=VF.p))&&(!VF.ro||roSet().has(i));
+const CLAY=new Set(['grass','small','events','labels','venues','edu','history','christian','policy','rehearse']);
+function cluster(P,kpx){if(!CLAY.has(layer))return{s:P,c:[]};const R=26/kpx,used=new Set(),C=[],S=[];const xy=P.map(p=>proj(p.lat,p.lon));
+ const ord=P.map((p,i)=>i).sort((a,b)=>P[b].r-P[a].r);
+ for(const i of ord){if(used.has(i))continue;const g=[i];used.add(i);for(const j of ord){if(used.has(j))continue;if(Math.hypot(xy[i][0]-xy[j][0],xy[i][1]-xy[j][1])<R){g.push(j);used.add(j)}}
+  if(g.length<2){S.push(P[i]);continue}const xs=g.map(k=>xy[k][0]),ys=g.map(k=>xy[k][1]);C.push({n:g.length,x:xs.reduce((a,b)=>a+b)/g.length,y:ys.reduce((a,b)=>a+b)/g.length,bb:[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]})}
+ return{s:S,c:C}}
 let MV=null,RT=null;
 let layer='artists',zoom='state',sel=null,gf='all',ts='0',LASTP=[];
 const Z={state:[0,0,GEO.W,GEO.H],socal:[275,535,235,165],la:[338,566,48,40],norcal:[75,180,170,170],valley:[135,250,215,265]};
@@ -1703,7 +1798,9 @@ function pts(){
  const f=(MV[2]/GEO.W),F=Math.pow(f,.75);
  if(layer==='christian')return CHR.map((e,i)=>({i,lat:e[2],lon:e[3],r:(e[4]==='hq'?7:e[4]==='tr'?3.6:5)*F,c:CHC[e[4]][1],label:e[4]==='tour'?e[1]:e[0].split(' · ').pop(),title:e[0]+', '+e[1]}));
  if(layer==='history')return HIS.map((e,i)=>({i,lat:e[3],lon:e[4],r:5*F,c:'var(--s4)',label:e[0],title:e[0]+': '+e[1]+' ('+e[2]+')'}));
- if(layer==='grass')return GRS.map((e,i)=>({i,lat:e[2],lon:e[3],r:(e[6]==='b'?6.5:e[6]==='c'?4.2:5.2)*F,c:GT[e[6]][1],label:e[0],title:e[0]+', '+e[1]}));
+ if(layer==='grass')return GRS.map((e,i)=>({i,lat:e[2],lon:e[3],r:(e[6]==='b'?6.5:e[6]==='c'?4.2:5.2)*F,c:GT[e[6]][1],label:e[0],title:e[0]+', '+e[1]})).filter(p=>vok(GRS[p.i],p.i));
+ if(layer==='rehearse')return REHM.map((e,i)=>({i,lat:e[2],lon:e[3],r:(e[4]==='n'?3.2:e[4]==='d'?6:5)*F,c:RK[e[4]][1],label:e[4]==='n'?e[0]+' (none)':e[0],title:e[0]+', '+e[1]+': '+RK[e[4]][0]}));
+ if(layer==='aud')return AUD.map((e,i)=>({i,lat:e[1],lon:e[2],r:(3+Math.sqrt(e[4])/60)*Math.pow(f,.75),c:shade(e[5]),label:e[0]+' · '+e[5]+'%',title:e[0]+': '+e[4].toLocaleString()+' Hispanic listeners ('+e[5]+'%)'}));
  if(layer==='small')return SM.map((e,i)=>{const n=near(GRS,e[1],e[2],2,3,16).length,k=e[5];return {i,lat:e[1],lon:e[2],r:(k==='n'?3:3.5+Math.min(n,8)*.7)*F,c:k==='m'?'var(--rosa)':k==='s'?'var(--s1)':'var(--muted)',label:e[0],title:e[0]+': '+(k==='n'?'no venue found':n+' venues within 10 miles')}});
  if(layer==='events')return EVT.map((e,i)=>({i,lat:e[2],lon:e[3],r:5.5*F,c:STC[e[5]],label:e[0],title:e[0]+', '+e[1]}));
  if(layer==='policy')return POL.map((e,i)=>({i,lat:e[2],lon:e[3],r:6*F,c:'var(--down)',label:e[1],title:e[0]}));
@@ -1722,11 +1819,12 @@ function drawMap(){
  const f=MV[2]/GEO.W,fs=(f>.6?13:12)*f,kpx=(svg.clientWidth||600)/MV[2];
  let h=GEO.c.map(([id,n,d])=>`<path class="cty" d="${d}" fill="${countyFill(n)}" data-c="${esc(n)}"><title>${esc(n)} County${pct[n]!=null?': '+pct[n]+'% Latino':''}</title></path>`).join('');
  if(layer==='regions')h+=Object.entries(REGINFO).map(([k,[n,c,la,lo]])=>{const[x,y]=proj(la,lo);return `<text x="${x}" y="${y}" font-size="${fs*1.15}" font-weight="700" stroke-width="${3*f}" text-anchor="middle">${esc(n)}</text>`}).join('');
- const P=pts();
+ let P=pts();const CL=cluster(P,kpx);P=CL.s;
  if(layer==='tours'){const F=Math.pow(f,.75);h+=TOURS.map((t,ti)=>{if(ts!=='all'&&+ts!==ti)return '';const o=(ti-1.5)*1.6*F;return `<polyline fill="none" stroke="${t[1]}" stroke-width="${2*F}" stroke-opacity=".8" stroke-linejoin="round" points="${t[2].map(st=>{const[x,y]=proj(st[1],st[2]);return (x+o).toFixed(1)+','+y.toFixed(1)}).join(' ')}"/>`}).join('')}
  h+=P.map(p=>{const[x,y]=proj(p.lat,p.lon);return `<circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${p.r.toFixed(2)}" fill="${p.c}" fill-opacity=".85" stroke-width="${1.2*Math.pow(f,.75)}"/>`}).join('');
  h+=P.map(p=>{const[x,y]=proj(p.lat,p.lon);return `<circle class="pt" tabindex="0" role="button" aria-label="${esc(p.title)}" data-i="${p.i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${Math.max(p.r,11/kpx).toFixed(2)}"><title>${esc(p.title)}</title></circle>`}).join('');
- if(f<.8||layer==='radio'||(layer==='tours'&&ts!=='all')){const placed=P.map(p=>{const[x,y]=proj(p.lat,p.lon);return [x-p.r,y-p.r,2*p.r,2*p.r,p]});h+=[...P].sort((a,b)=>b.r-a.r).map(p=>{const[x,y]=proj(p.lat,p.lon);const w=p.label.length*fs*.56,bx=x+p.r+2*f,by=y-fs*.6,bh=fs*1.2;
+ h+=CL.c.map(c=>{const rr=(8+Math.min(Math.sqrt(c.n)*1.8,8))/kpx;return `<circle class="clu" role="button" tabindex="0" aria-label="${c.n} places here, tap to zoom in" data-bb="${c.bb.map(v=>v.toFixed(1)).join(',')}" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${rr.toFixed(2)}" fill="var(--ink)" fill-opacity=".82" stroke="var(--card)" stroke-width="${2/kpx}"><title>${c.n} places here, tap to zoom in</title></circle><text class="cnt" x="${c.x.toFixed(1)}" y="${(c.y+4/kpx).toFixed(1)}" font-size="${11/kpx}" text-anchor="middle">${c.n}</text>`}).join('');
+ if(f<.8||layer==='radio'||layer==='aud'||(layer==='tours'&&ts!=='all')){const placed=P.map(p=>{const[x,y]=proj(p.lat,p.lon);return [x-p.r,y-p.r,2*p.r,2*p.r,p]});h+=[...P].sort((a,b)=>b.r-a.r).map(p=>{const[x,y]=proj(p.lat,p.lon);const w=p.label.length*fs*.56,bx=x+p.r+2*f,by=y-fs*.6,bh=fs*1.2;
   const hits=X=>placed.some(q=>q[4]!==p&&X<q[0]+q[2]&&X+w>q[0]&&by<q[1]+q[3]&&by+bh>q[1]);
   let X=bx,anchor='start',tx=bx;if(hits(X)){X=x-p.r-2*f-w;anchor='end';tx=x-p.r-2*f;if(hits(X))return ''}placed.push([X,by,w,bh]);
   return `<text x="${tx.toFixed(2)}" y="${(y+fs*.35).toFixed(2)}" font-size="${fs}" stroke-width="${2.5*f}" text-anchor="${anchor}">${esc(p.label)}</text>`}).join('')}
@@ -1752,11 +1850,17 @@ function legend(){
  if(layer==='policy')h='<span><i style="background:var(--down);border-radius:50%"></i>Enforcement or visa event that hit music or community events</span>';
  if(layer==='edu')h='<span><i style="background:var(--s3);border-radius:50%"></i>School, program or cultural center</span>';
  if(layer==='media')h='<span><i style="background:light-dark(#b8860b,#e0b33a);border-radius:50%"></i>Size = number of Spanish-language stations listed</span>';
- $('mleg').innerHTML=h;
+ if(layer==='rehearse')h=Object.values(RK).map(([n,c])=>`<span><i style="background:${c};border-radius:50%"></i>${n}</span>`).join('');
+ if(layer==='aud')h=[['<30%',25],['30–40%',35],['40–50%',45],['50–60%',55],['60%+',65]].map(([t,v])=>`<span><i style="background:${shade(v)};border-radius:50%"></i>${t} Hispanic</span>`).join('')+'<span>Size = Hispanic listeners 12+ (Nielsen)</span>';
+ if(layer==='labels')h='<span><i style="background:var(--s4);border-radius:50%"></i>Label, studio, promoter, collective or media</span>';
+ if(CLAY.has(layer))h+='<span><i style="background:var(--ink);opacity:.82;border-radius:50%"></i>Dark numbered circle = several places; tap to zoom in</span>';
+ $('mleg').innerHTML=h;vfil();
  const g=$('gfilter');if(g){g.hidden=!(layer==='genres'||layer==='tours');if(layer==='genres')g.innerHTML=[['all','All genres'],...Object.entries(GCAT).map(([k,[n]])=>[k,n])].map(([k,n])=>`<button class="mbtn" data-gf="${k}" aria-pressed="${k===gf}">${n}</button>`).join('');if(layer==='tours')g.innerHTML=[...TOURS.map((t,i)=>[String(i),t[0].split(' · ')[0]]),['all','All tours']].map(([k,n])=>`<button class="mbtn" data-ts="${k}" aria-pressed="${k===ts}">${esc(n)}</button>`).join('')}
 }
 const LAYERDESC={artists:'Artist hometowns and home bases. Tap a dot to see who\'s from there.',latino:'Hispanic or Latino share of each county\'s population (Census 2023 estimates where available). Tap a county.',venues:'Big venues and their headline Latin shows, 2024–2027.',labels:'Labels, studios, promoters and media companies.',radio:'Nielsen radio markets sized by Hispanic audience, with the top Spanish station.',regions:'The regions this site covers. Tap one to open its tab.',events:'Festivals, fairs and annual events: green = held, red = canceled or postponed, blue = yearly or upcoming, gray = unconfirmed.',tours:'Routes of four big tours through California. Pick a tour, then tap a stop for the date.',genres:'Artists colored by genre. Use the filter to show one genre at a time.',policy:'Where 2025–26 immigration enforcement and visa problems hit music and community events.',edu:'Mariachi programs, music training and cultural centers.',media:'Spanish-language radio and TV stations by market.',growth:'Latino population growth, 2010→2020 (Census), for counties where it was pulled. Tap a county.',christian:'Spanish Christian music: Radio Nueva Vida transmitters and the Miel San Marcos 2026 California tour.',history:'Where California Latino music history happened, 1940s to today.',small:'Small and medium markets: tap a city to see its venues (with links), events, artists and Spanish radio nearby.',grass:'Small and mid-size Latin venues: ballrooms, halls, clubs, ranchos, jaripeo arenas and fairgrounds, with 2026 bookings. Tap a county to list every venue in it, or zoom in for names.'};
-function info(html){$('mapinfo').innerHTML=html}
+Object.assign(LAYERDESC,{rehearse:'Where bands can rehearse or record: dedicated rehearsal studios, rooms you can rent, recording studios, and Valley towns where no rehearsal studio was found.',aud:'Hispanic radio audience by Nielsen market (size) and Hispanic share (color), with the music companies, studios and venues found in each market.',labels:'Labels, studios, promoters, collectives and media companies statewide, including the Bay Area, Tijuana, Oxnard and the Central Valley.',grass:'Small and mid-size Latin venues with 2026 bookings. Filter by type, ticket price or romántico bookings; tap a numbered circle to zoom in.'});
+function info(html){const m=$('mapinfo');m.innerHTML='<button class="mclose" data-mclose aria-label="Close details">×</button>'+html;m.hidden=false;m.scrollTop=0}
+function closeSheet(){const m=$('mapinfo');if(m)m.hidden=true}
 function pick(i){
  sel=i;if(pickX(i))return;
  if(layer==='artists'){const a=ART[i];info(`<h4>${esc(a[0])}</h4><ul>${a[3].map(([n,g])=>`<li><a href="${ytm(n.replace(/ \(.*\)/,''))}" target="_blank" rel="noopener">${esc(n)}</a> · ${esc(g)}</li>`).join('')}</ul><p class="note">Tap a name to open YouTube Music.</p>`)}
@@ -1765,6 +1869,8 @@ function pick(i){
  if(layer==='radio'){const m=RAD[i];info(`<h4>${esc(m[0])} radio market</h4><p style="margin:0"><b>${m[3].toLocaleString()}</b> Hispanic listeners of ${m[4].toLocaleString()} (${(m[3]/m[4]*100).toFixed(1)}%)</p><p style="margin:8px 0 0">Spanish-language leader: ${esc(m[5])}</p>`)}
 }
 function pickX(i){
+ if(layer==='rehearse'){const e=REHM[i];info(`<h4>${esc(e[0])}</h4><p style="margin:0">${esc(e[1])}</p><p style="margin:6px 0 0"><span class="tag q">${RK[e[4]][0]}</span></p><p style="margin:8px 0 0">${esc(e[5])}</p><p style="margin:6px 0 0"><b>Rate:</b> ${esc(e[6])}</p>${e[7]?`<p style="margin:6px 0 0;font-size:14px"><a href="${e[7]}" target="_blank" rel="noopener">Source / listing</a></p>`:''}<button class="mbtn" style="margin-top:10px" data-go="reh">Open Rehearsal spaces tab</button>`);return true}
+ if(layer==='aud'){const e=AUD[i];info(`<h4>${esc(e[0])}</h4><p style="margin:0"><b>${e[4].toLocaleString()}</b> Hispanic listeners 12+ · <b>${e[5]}%</b> of the market · Nielsen ${esc(e[3])}</p><ul><li><b>Companies:</b> ${esc(e[6])}</li><li><b>Studios:</b> ${esc(e[7])}</li><li><b>Promoters / venues:</b> ${esc(e[8])}</li></ul><p style="margin:8px 0 0"><span class="tag q">${esc(e[9])}</span></p><button class="mbtn" style="margin-top:10px" data-go="state">Open Statewide map tab</button>`);return true}
  if(layer==='events'){const e=EVT[i];info(`<h4>${esc(e[0])}</h4><p style="margin:0">${esc(e[1])} · ${esc(e[4])}</p><p style="margin:6px 0 0"><span class="tag ${e[5]==='held'?'ok':e[5]==='canceled'?'x':'q'}">${STN[e[5]]}</span></p><p style="margin:8px 0 0">${esc(e[6])}</p>`);return true}
  if(layer==='christian'){const e=CHR[i];info(`<h4>${esc(e[0])}</h4><p style="margin:0">${esc(e[1])}</p><p style="margin:6px 0 0"><span class="tag q">${CHC[e[4]][0]}</span></p><p style="margin:8px 0 0">${esc(e[5])}</p><button class="mbtn" style="margin-top:10px" data-go="cris">Open Música cristiana tab</button>`);return true}
  if(layer==='history'){const e=HIS[i];info(`<h4>${esc(e[0])}</h4><p style="margin:0"><b>${esc(e[1])}</b></p><p style="margin:6px 0 0">${esc(e[2])}</p><button class="mbtn" style="margin-top:10px" data-go="hist">Open History tab</button>`);return true}
@@ -1785,7 +1891,7 @@ const CPOLY=GEO.c.map(([id,n,d])=>[n,d.split('M').filter(Boolean).map(sp=>sp.rep
 function inPoly(x,y,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xi,yi]=P[i],[xj,yj]=P[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
 const CCACHE={};function countyOf(lat,lon){const key=lat+','+lon;if(key in CCACHE)return CCACHE[key];const[x,y]=proj(lat,lon);let r=null;for(const[n,ps] of CPOLY)if(ps.some(P=>inPoly(x,y,P))){r=n;break}
  if(!r){let best=1e9;for(const[n,ps] of CPOLY)for(const P of ps)for(const[px,py] of P){const d=(px-x)**2+(py-y)**2;if(d<best){best=d;r=n}}}return CCACHE[key]=r}
-const LNAME={small:'markets',grass:'venues',artists:'artist hometowns',genres:'artists',venues:'venues',events:'events',labels:'labels & companies',radio:'radio markets',media:'media markets',edu:'programs',policy:'events',christian:'stations & stops',history:'historic spots',tours:'tour stops'};
+const LNAME={rehearse:'rehearsal spaces & studios',aud:'radio markets',small:'markets',grass:'venues',artists:'artist hometowns',genres:'artists',venues:'venues',events:'events',labels:'labels & companies',radio:'radio markets',media:'media markets',edu:'programs',policy:'events',christian:'stations & stops',history:'historic spots',tours:'tour stops'};
 function countyItems(n){if(!LNAME[layer])return '';const P=pts().filter(p=>countyOf(p.lat,p.lon)===n);
  if(!P.length)return `<p style="margin:10px 0 0;color:var(--muted)">No ${LNAME[layer]} in this county on this layer yet.</p>`;
  const lab=p=>layer==='grass'?`<b>${esc(GRS[p.i][0])}</b> · ${esc(GRS[p.i][1])} · ${esc(GRS[p.i][4])}`:esc(p.title);
@@ -1806,7 +1912,9 @@ function list(){
  if(layer==='growth')items=Object.entries(grow).sort((a,b)=>b[1]-a[1]).map(([n,v])=>['c:'+n,`<b>${esc(n)}</b> · ${v===40?'about +40% (small base)':'+'+v+'%'}${growN[n]?' · +'+growN[n].toLocaleString():''}`]);
  if(layer==='christian')items=CHR.map((e,i)=>[i,`<b>${esc(e[0])}</b> · ${esc(e[1])}`]);
  if(layer==='history')items=HIS.map((e,i)=>[i,`<b>${esc(e[0])}</b> · ${esc(e[1])} · ${esc(e[2])}`]);
- if(layer==='grass')items=GRS.map((e,i)=>[i,`<b>${esc(e[0])}</b> · ${esc(e[1])} · ${esc(e[4])}`]);
+ if(layer==='grass')items=GRS.map((e,i)=>[i,`<b>${esc(e[0])}</b> · ${esc(e[1])} · ${esc(e[4])}`]).filter(([i])=>vok(GRS[i],i));
+ if(layer==='rehearse')items=REHM.map((e,i)=>[i,`<b>${esc(e[0])}</b> · ${esc(e[1])} · ${RK[e[4]][0]}${e[4]!=='n'&&e[6]!=='—'?' · '+esc(e[6]):''}`]);
+ if(layer==='aud')items=AUD.map((e,i)=>[i,`<b>${esc(e[0])}</b> · ${e[4].toLocaleString()} Hispanic listeners · ${e[5]}% · ${esc(e[9])}`]);
  if(layer==='small')items=SM.map((e,i)=>[i,`<b>${esc(e[0])}</b> · ${e[5]==='m'?'Medium':e[5]==='s'?'Small':'No venue'} · ${esc(e[3])} Co.${pct[e[3]]!=null?' · '+pct[e[3]]+'% Latino':''} · ${(n=>n+(n===1?' venue':' venues'))(near(GRS,e[1],e[2],2,3,16).length)}`]);
  if(layer==='events')items=EVT.map((e,i)=>[i,`<b>${esc(e[0])}</b> · ${esc(e[4])} · ${STN[e[5]]}`]);
  if(layer==='policy')items=POL.map((e,i)=>[i,`<b>${esc(e[0])}</b> · ${esc(e[1])}, ${esc(e[4])}`]);
@@ -1816,30 +1924,73 @@ function list(){
  if(layer==='tours')items=LASTP.map((p,i)=>[i,`<b>${esc(TOURS[p.d[0]][2][p.d[1]][3])}</b> · ${esc(TOURS[p.d[0]][2][p.d[1]][0])} · ${esc(TOURS[p.d[0]][0].split(' · ')[0])}`]);
  $('maplist').innerHTML=items.map(([i,t])=>`<button data-li="${i}">${t}</button>`).join('');
 }
-$('p-map').innerHTML=`<main><div class="body" style="padding-top:20px">
- <h2 style="font:800 clamp(24px,3vw,32px)/1.1 Archivo,sans-serif;margin:0 0 6px">California Latino music map</h2>
- <p style="margin:0 0 6px" id="mapdesc"></p>
- <div class="maptools" role="group" aria-label="Map layer">${[['artists','Artists'],['genres','Genres'],['latino','Latino share'],['growth','Latino growth'],['venues','Venues & shows'],['events','Festivals & events'],['tours','Tour routes'],['labels','Labels & companies'],['radio','Radio markets'],['media','Spanish radio & TV'],['edu','Mariachi & education'],['grass','Ballrooms, clubs & jaripeos'],['small','Small & medium markets'],['christian','Música cristiana'],['history','History'],['policy','Policy & raids'],['regions','Regions']].map(([k,n])=>`<button class="mbtn" data-layer="${k}" aria-pressed="${k===layer}">${n}</button>`).join('')}</div>
- <div class="maptools" role="group" aria-label="Zoom">${[['state','All California'],['norcal','Bay Area & Sacramento'],['valley','Central Valley'],['socal','Southern California'],['la','LA close-up']].map(([k,n])=>`<button class="mbtn" data-zoom="${k}" aria-pressed="${k===zoom}">${n}</button>`).join('')}</div>
- <div class="maptools" id="gfilter" role="group" aria-label="Genre filter" hidden></div>
- <div class="mapgrid"><div class="mapbox"><div class="zbtns"><button data-zb="in" aria-label="Zoom in">+</button><button data-zb="out" aria-label="Zoom out">−</button><button data-zb="reset" aria-label="Show all of California" style="font-size:17px">⟲</button></div><svg id="camap" role="img" aria-label="Map of California"></svg><p class="zhint">Pinch or scroll to zoom, drag to move, or use + and −. Tap a dot for details.</p><div class="mleg" id="mleg"></div></div>
- <div><div class="mapinfo" id="mapinfo"><h4>Tap a dot or county</h4><p style="margin:0">Details show up here. Use the zoom buttons to see crowded areas like LA up close, with labels.</p></div><div class="maplist" id="maplist"></div></div></div>
+$('p-map').innerHTML=`<main><div class="body" style="padding-top:16px">
+ <h2 style="font:800 clamp(22px,3vw,30px)/1.1 Archivo,sans-serif;margin:0 0 4px">California Latino music map</h2>
+ <p style="margin:0 0 10px;font-size:15px" id="mapdesc"></p>
+ <div class="mapbox" id="mapbox">
+  <div class="mtop"><select id="lsel" aria-label="Map layer"><optgroup label="People & music"><option value="artists">Artists</option><option value="genres">Genres</option><option value="tours">Tour routes</option><option value="history">History</option></optgroup><optgroup label="Venues & shows"><option value="grass">Ballrooms, clubs & jaripeos</option><option value="venues">Big venues & shows</option><option value="events">Festivals & events</option><option value="small">Small & medium markets</option><option value="christian">Música cristiana</option></optgroup><optgroup label="Business"><option value="labels">Labels & companies</option><option value="rehearse">Rehearsal spaces & studios</option><option value="edu">Mariachi & education</option></optgroup><optgroup label="Audience & media"><option value="aud">Audience vs. industry</option><option value="latino">Latino share</option><option value="growth">Latino growth</option><option value="radio">Radio markets</option><option value="media">Spanish radio & TV</option></optgroup><optgroup label="Context"><option value="policy">Policy & raids</option><option value="regions">Regions</option></optgroup></select><select id="zsel" aria-label="Area"><option value="state">All California</option><option value="norcal">Bay Area & Sacramento</option><option value="valley">Central Valley</option><option value="socal">Southern California</option><option value="la">LA close-up</option></select>
+  <div class="msearch"><input id="msearch" type="search" placeholder="Search a city, venue, artist or company" autocomplete="off" aria-label="Search the map"><div class="msres" id="msres" hidden></div></div></div>
+  <div class="maptools" id="gfilter" role="group" aria-label="Genre filter" hidden></div>
+  <div class="vfil" id="vfilter" hidden></div>
+  <div class="mapwrap"><div class="zbtns"><button data-zb="in" aria-label="Zoom in">+</button><button data-zb="out" aria-label="Zoom out">−</button><button data-zb="reset" aria-label="Show all of California" style="font-size:17px">⟲</button><button data-fs aria-label="Full screen" style="font-size:18px">⛶</button></div><svg id="camap" role="img" aria-label="Map of California"></svg>
+  <div class="msheet" id="mapinfo" hidden aria-live="polite"></div></div>
+  <p class="zhint">Pinch or scroll to zoom, drag to move. Tap a dot for details, or a numbered circle to zoom in. ⛶ = full screen.</p><div class="mleg" id="mleg"></div>
+ </div>
+ <h3 class="maplisth">Everything on this layer</h3><div class="maplist" id="maplist"></div>
  <p class="note" style="font-size:13px;color:var(--muted);margin-top:14px">Dots are placed at city level and are approximate. Data comes from the other tabs on this site (Census, Nielsen, venue and news sources listed there). County outlines: U.S. Census via us-atlas.</p>
 </div></main>`;
 $('mapdesc').textContent=LAYERDESC[layer];
 drawMap();
+function vfil(){const v=$('vfilter');if(!v)return;v.hidden=layer!=='grass';if(layer!=='grass')return;const n=GRS.filter((e,i)=>vok(e,i)).length;
+ const act=(VF.t.size<6)+(VF.p>0)+VF.ro;const head=`<button class="mbtn" data-vopen aria-expanded="${VF.open}">Filters${act?' ('+act+' on)':''} ${VF.open?'▴':'▾'}</button><span class="vcount" style="flex-basis:auto">Showing ${n} of ${GRS.length} venues</span>`;if(!VF.open){v.innerHTML=head;return}
+ const SH={h:'Ballrooms',c:'Clubs',r:'Ranchos',f:'Fairs',b:'Big rooms',k:'Casinos'};v.innerHTML=head+'<div style="flex-basis:100%;height:0"></div>'+Object.entries(GT).map(([k,[nm,col]])=>`<button class="mbtn vt" data-vt="${k}" aria-pressed="${VF.t.has(k)}" title="${esc(nm)}"><i style="background:${col}"></i>${SH[k]||esc(nm)}</button>`).join('')+
+ `<select id="vprice" aria-label="Ticket price"><option value="0">Any price</option><option value="30">Tickets from $30 or less</option><option value="40">From $40 or less</option><option value="60">From $60 or less</option></select>`+
+ `<button class="mbtn" data-vro aria-pressed="${VF.ro}">Books romántico</button><button class="mbtn" data-vreset>Reset</button>${VF.p?'<span class="vcount">Price filter shows only venues with a listed price.</span>':''}`;
+ $('vprice').value=String(VF.p)}
+let SIDX=null;
+function sidx(){if(SIDX)return SIDX;const X=[];const add=(t,sub,ly,i,la,lo)=>X.push({t,sub,ly,i,la,lo,k:nrm(t+' '+sub)});
+ ART.forEach((a,i)=>{add(a[0],'Artist hometown · '+a[3].slice(0,3).map(x=>x[0]).join(', '),'artists',i,a[1],a[2]);a[3].forEach(x=>add(x[0],'Artist · '+a[0],'artists',i,a[1],a[2]))});
+ GRS.forEach((e,i)=>add(e[0],'Venue · '+e[1]+' · '+(GT[e[6]]?GT[e[6]][0]:''),'grass',i,e[2],e[3]));
+ SM.forEach((e,i)=>add(e[0],'Market city · '+e[3]+' County','small',i,e[1],e[2]));
+ VEN.forEach((e,i)=>add(e[0],'Big venue · '+e[1],'venues',i,e[2],e[3]));
+ EVT.forEach((e,i)=>add(e[0],'Event · '+e[1],'events',i,e[2],e[3]));
+ LAB.forEach((e,i)=>add(e[0],'Company · '+e[1],'labels',i,e[2],e[3]));
+ REHM.forEach((e,i)=>e[4]!=='n'&&add(e[0],'Rehearsal / studio · '+e[1],'rehearse',i,e[2],e[3]));
+ AUD.forEach((e,i)=>add(e[0]+' market','Audience · '+e[4].toLocaleString()+' Hispanic listeners','aud',i,e[1],e[2]));
+ return SIDX=X}
+let SRES=[];
+$('msearch').addEventListener('input',e=>{const q=nrm(e.target.value.trim()),box=$('msres');if(q.length<2){box.hidden=true;return}
+ const X=sidx();SRES=X.filter(x=>x.k.includes(q)).sort((a,b)=>(nrm(b.t).startsWith(q)-nrm(a.t).startsWith(q))||a.t.length-b.t.length).slice(0,10);
+ box.innerHTML=SRES.length?SRES.map((x,j)=>`<button data-sr="${j}"><b>${esc(x.t)}</b><small>${esc(x.sub)}</small></button>`).join(''):'<p style="margin:0;padding:10px 12px;color:var(--muted)">No matches</p>';box.hidden=false});
+$('msearch').addEventListener('keydown',e=>{if(e.key==='Enter'&&SRES.length){e.preventDefault();goSearch(0)}if(e.key==='Escape'){$('msres').hidden=true}});
+function goSearch(j){const x=SRES[j];if(!x)return;$('msres').hidden=true;$('msearch').value='';layer=x.ly;$('lsel').value=layer;if(layer==='grass'){VF.t=new Set(Object.keys(GT));VF.p=0;VF.ro=false}
+ $('mapdesc').textContent=LAYERDESC[layer];const[cx,cy]=proj(x.la,x.lo),ar=GEO.H/GEO.W,w=GEO.W/9;MV=[cx-w/2,cy-w*ar/2,w,w*ar];drawMap();pick(x.i);$('mapbox').scrollIntoView({block:'nearest',behavior:'smooth'})}
+$('lsel').value=layer;
+$('lsel').addEventListener('change',e=>{layer=e.target.value;$('mapdesc').textContent=LAYERDESC[layer]||'';closeSheet();drawMap()});
+$('zsel').addEventListener('change',e=>{zoom=e.target.value;MV=[...Z[zoom]];closeSheet();drawMap()});
+$('p-map').addEventListener('change',e=>{if(e.target.id==='vprice'){VF.p=+e.target.value;closeSheet();drawMap()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const mb=$('mapbox');if(mb&&mb.classList.contains('fs'))mb.querySelector('[data-fs]').click()}});
+
 $('p-map').addEventListener('click',e=>{
  if(DRAGGED&&e.target.closest('#camap')){DRAGGED=false;return}
- const pib=e.target.closest('[data-pi]');if(pib){pick(+pib.dataset.pi);$('mapinfo').scrollIntoView({block:'nearest',behavior:'smooth'});return}
+ if(e.target.closest('[data-mclose]')){closeSheet();return}
+ if(e.target.closest('[data-fs]')){const mb=$('mapbox'),on=!mb.classList.contains('fs');mb.classList.toggle('fs',on);document.body.style.overflow=on?'hidden':'';e.target.closest('[data-fs]').setAttribute('aria-label',on?'Exit full screen':'Full screen');e.target.closest('[data-fs]').textContent=on?'✕':'⛶';setTimeout(drawMap,30);return}
+ const cl=e.target.closest('.clu');if(cl){const[x0,y0,x1,y1]=cl.dataset.bb.split(',').map(Number),cx=(x0+x1)/2,cy=(y0+y1)/2,ar=MV[3]/MV[2];let w=Math.max((x1-x0)*2.2,(y1-y0)*2.2/ar,GEO.W/40);w=Math.min(w,MV[2]*.6);setView([cx-w/2,cy-w*ar/2,w,w*ar],true);return}
+ const vt=e.target.closest('[data-vt]');if(vt){const k=vt.dataset.vt;if(VF.t.has(k)&&VF.t.size>1)VF.t.delete(k);else VF.t.add(k);closeSheet();drawMap();return}
+ if(e.target.closest('[data-vopen]')){VF.open=!VF.open;vfil();return}
+ if(e.target.closest('[data-vro]')){VF.ro=!VF.ro;closeSheet();drawMap();return}
+ if(e.target.closest('[data-vreset]')){VF.t=new Set(Object.keys(GT));VF.p=0;VF.ro=false;drawMap();return}
+ const sr=e.target.closest('[data-sr]');if(sr){goSearch(+sr.dataset.sr);return}
+ const pib=e.target.closest('[data-pi]');if(pib){pick(+pib.dataset.pi);$('mapbox').scrollIntoView({block:'nearest',behavior:'smooth'});return}
  const zbt=e.target.closest('[data-zb]');if(zbt){const a=zbt.dataset.zb;if(a==='reset'){MV=[...Z.state];zoom='state';$('p-map').querySelectorAll('[data-zoom]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.zoom==='state'));drawMap()}else zoomAt(a==='in'?.6:1/.6,.5,.5);return}
- const lb=e.target.closest('[data-layer]');if(lb){layer=lb.dataset.layer;$('p-map').querySelectorAll('[data-layer]').forEach(b=>b.setAttribute('aria-pressed',b===lb));$('mapdesc').textContent=LAYERDESC[layer];info('<h4>Tap a dot or county</h4><p style="margin:0">Details show up here.</p>');drawMap();return}
+ const lb=e.target.closest('[data-layer]');if(lb){layer=lb.dataset.layer;$('p-map').querySelectorAll('[data-layer]').forEach(b=>b.setAttribute('aria-pressed',b===lb));$('mapdesc').textContent=LAYERDESC[layer];closeSheet();$('lsel').value=layer;drawMap();return}
  const zb=e.target.closest('[data-zoom]');if(zb){zoom=zb.dataset.zoom;MV=[...Z[zoom]];$('p-map').querySelectorAll('[data-zoom]').forEach(b=>b.setAttribute('aria-pressed',b===zb));drawMap();return}
  const gb=e.target.closest('[data-gf]');if(gb){gf=gb.dataset.gf;drawMap();return}
  const tb=e.target.closest('[data-ts]');if(tb){ts=tb.dataset.ts;drawMap();return}
  const go=e.target.closest('[data-go]');if(go){show(go.dataset.go);window.scrollTo(0,0);return}
  const c=e.target.closest('circle.pt');if(c){pick(+c.dataset.i);return}
  const ct=e.target.closest('path.cty');if(ct){pickCounty(ct.dataset.c);return}
- const li=e.target.closest('[data-li]');if(li){const v=li.dataset.li;if(v.startsWith('c:'))pickCounty(v.slice(2));else if(v.startsWith('r:')){const k=v.slice(2);pickCounty(REG[k][0])}else pick(+v);$('mapinfo').scrollIntoView({block:'nearest',behavior:'smooth'})}
+ const li=e.target.closest('[data-li]');if(li){const v=li.dataset.li;if(v.startsWith('c:'))pickCounty(v.slice(2));else if(v.startsWith('r:')){const k=v.slice(2);pickCounty(REG[k][0])}else pick(+v);$('mapbox').scrollIntoView({block:'nearest',behavior:'smooth'})}
 });
 let DRAGGED=false;
 function setView(v,now){const minW=GEO.W/45;let w=Math.min(Math.max(v[2],minW),GEO.W*1.05),h=w*v[3]/v[2];
